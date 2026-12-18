@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: 26
       - name: Tests
         run: node --test test/*.test.mjs
       - name: Build
@@ -43,11 +43,20 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
     steps:
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # GitHub Pages antwortet ab und zu mit einem Serverfehler (HTTP 500/502, 29.11. und
+      # 17.12.2026). Dann nach einer Minute ein zweites Mal veröffentlichen; erst wenn auch das
+      # scheitert, ist der Lauf rot und GitHub schickt ein Mail.
+      - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

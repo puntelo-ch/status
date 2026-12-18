@@ -1,8 +1,8 @@
-/* Puntelo Design-Werte · «Bühne» · Ultramarin und Aprikose (ADR-0030, Stand 30.10.2026)
-   Eine Datei für Website, App, Cockpit und Widget. Werte aus dem Hand-off von Claude Design.
+/* Puntelo Design-Werte · «Licht» · Ultramarin und Aprikose im Tageslicht (ADR-0038, Stand 11.11.2026)
+   Eine Datei für Website, App, Cockpit und Widget. Werte aus dem Hand-off von Claude Design vom 11.11.2026.
    Im Widget überschreibt der Betrieb --pt-haupt, --pt-auf-haupt und bei Bedarf die Schriften.
-   Merksatz: Ultramarin ist Bühne und Rahmen, nicht Grund für lange Arbeit.
-   Aprikose ist der Punkt, nie Schrift auf Weiss oder Fläche. */
+   Merksätze: Drei Helligkeitsstufen (Grund, Fläche, Tönung). Was bedienbar ist, hat einen Rand mit
+   mindestens 3 : 1 oder eine Ultramarin-Fläche. Aprikose ist Punkt und helle Fläche, nie Schrift. */
 
 /* Archivo, variabel (Breite 62–125 %, Gewicht 100–900), Latin, SIL OFL 1.1 (schrift/OFL.txt),
    aus @fontsource-variable/archivo 5.2.8. */
@@ -16,53 +16,46 @@
 }
 
 :root {
-  /* Rollen für das Widget */
-  --pt-haupt: #2d3e9e; /* Ultramarin · Weiss darauf 9.2 : 1, Links und Fokus auf Weiss */
-  --pt-auf-haupt: #ffffff;
-  --pt-haupt-rand: #2d3e9e; /* Rand der gewählten Zeit und Fokus im Widget; Nacht bei hellen Betriebsfarben */
-  --pt-grund: #ffffff;
-  --pt-flaeche: #eef0fa; /* Bänder, Karten, Stundenleiste */
-  --pt-text: #0e1233; /* Nacht · 18.2 : 1 auf Weiss, 16.0 : 1 auf Fläche */
-  --pt-nebentext: #4a5078; /* 7.7 : 1 auf Weiss, 6.8 : 1 auf Fläche */
-  --pt-rand: #dce0f2; /* Linien zur Gliederung, keine Bedienelemente */
-  --pt-fehler: #b42318; /* 6.6 : 1 auf Weiss */
-  --pt-schrift-titel: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --pt-schrift-titel-gewicht: 800;
-  --pt-schrift-text: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --pt-rundung-klein: 6px; /* Knöpfe, Felder, Zeit-Pillen, Navigationspunkte */
-  --pt-rundung-gross: 12px; /* Karten, Blatt, Dialog, Widget */
-
-  /* Weitere Farben */
-  --pt-flaeche-vorbei: #f7f8fc; /* vergangene Termine */
-  --pt-text-weich: #0e1233; /* nur noch Alias für --pt-text, später entfernen */
-  --pt-rand-stark: #6b7199; /* Rand von Feldern, Zeit-Pillen, Symbolknöpfen · 4.7 : 1 */
-  --pt-kante: #0e1233; /* 2-px-Kante von Karten, Dialogen, zweitrangigen Knöpfen */
+  /* Farben */
+  --pt-grund: #ffffff; /* Grund der Arbeitsfläche, Karten, Inhalt */
+  --pt-flaeche: #f5f6fc; /* Nebel: Hero, Bänder, Seitenleiste, Stundenleiste, Fuss · Text 15.4 : 1 */
+  --pt-toenung: #ebeefa; /* Tönung: Tabellen- und Spaltenköpfe, Akzentkarte, Kopf des Blatts, aktiv auf dem Handy · Text 14.4 : 1 */
+  --pt-flaeche-vorbei: #f8f9fd; /* Zeilen vergangener Termine */
+  --pt-text: #141a44; /* Nachtblau wie die Wortmarke · 16.7 : 1 auf Weiss */
+  --pt-text-weich: #141a44; /* nur noch Alias für --pt-text, später entfernen */
+  --pt-nebentext: #545a7e; /* Hilfetext, Metadaten · 6.7 : 1 auf Weiss, 5.8 : 1 auf Tönung */
+  --pt-rand: #d3d8ee; /* 1 px um Karten, Abschnitte, Seitenleiste (nur Gliederung) */
+  --pt-rand-zeile: #dde1f2; /* 1 px zwischen Tabellenzeilen */
+  --pt-rand-kopf: #c9cfea; /* 1 px unter dem Tabellenkopf, Kante des seitlichen Blatts */
+  --pt-rand-raster: #e6e9f5; /* Stundenlinien im Kalender */
+  --pt-rand-stark: #7a81a6; /* 1.5 px um Felder, Zeit-Pillen, Symbolknöpfe, Kästchen · 3.8 : 1 */
+  --pt-haupt: #2d3e9e; /* Ultramarin, nur Akzent: Hauptknopf, Links, Dachzeilen, gewählt, aktiv, Balken, Fokus · Weiss darauf 9.2 : 1 */
+  --pt-haupt-rand: #2d3e9e; /* Rand der gewählten Zeit und Fokus im Widget; Nachtblau bei hellen Betriebsfarben */
   --pt-haupt-darueber: #25358c;
-  --pt-haupt-gedrueckt: #1b2675;
-  --pt-haupt-zart: #dce0f7; /* Abzeichen «bestätigt» */
-  --pt-buehne: #1b2675; /* grosse Flächen: Hero, Navigation, Köpfe, Akzentkarten */
-  --pt-buehne-tief: #141c5c; /* Fuss, Betriebskarte, Knöpfe auf Bühne */
-  --pt-auf-buehne: #ffffff; /* 13.3 : 1 */
-  --pt-auf-buehne-neben: #c3c9f0; /* 8.2 : 1 auf Bühne */
-  --pt-akzent: #f2a057; /* Aprikose · 6.3 : 1 auf Bühne, als Schrift nur auf Bühne */
-  --pt-akzent-darueber: #f8bd87;
-  --pt-auf-akzent: #0e1233; /* 8.6 : 1 */
-  --pt-erfolg: #1f7a4d; /* «erschienen», «aktiv» · 5.3 : 1 */
+  --pt-haupt-gedrueckt: #1f2c78;
+  --pt-haupt-zart: #ebeefa; /* Abzeichen «bestätigt», Fokusring der Felder */
+  --pt-auf-haupt: #ffffff; /* Text auf Haupt (im Widget berechnet) */
+  --pt-akzent: #f2a057; /* Aprikose: Logo-Punkt, Statuspunkte, Balken der dritten Vorteilskarte · nie Schrift */
+  --pt-akzent-zart: #fdefe2; /* USP-Band, Abzeichen «neu», Hinweisband */
+  --pt-akzent-linie: #f3d5b8; /* Linien im USP-Band und im Hinweisband */
+  --pt-auf-akzent: #141a44; /* 7.9 : 1 auf Aprikose */
+  --pt-erfolg: #1f7a4d; /* «erschienen», «Aktiv» · 5.3 : 1 */
   --pt-erfolg-zart: #e6f2ec;
-  --pt-erfolg-hell: #7fe0ae; /* Erfolg als Schrift auf Bühne */
   --pt-hinweis: #8a5a00; /* «Testphase» · 5.9 : 1 */
   --pt-hinweis-zart: #fbf1de;
+  --pt-fehler: #b42318; /* «nicht erschienen», Fehler, gefährlich · 6.6 : 1 */
   --pt-fehler-darueber: #9a1e14;
   --pt-fehler-gedrueckt: #7f1810;
   --pt-fehler-zart: #fbe9e7;
-  --pt-fehler-hell: #ffa8a0; /* Fehler als Schrift auf Bühne */
-  --pt-deaktiviert: #e4e6ef;
+  --pt-neutral-zart: #ecedf2; /* Abzeichen «Pausiert» */
+  --pt-deaktiviert: #eef0f6;
   --pt-deaktiviert-text: #6e7393; /* WCAG-Ausnahme für deaktivierte Elemente */
-  --pt-abdunkelung: rgba(14, 18, 51, 0.55); /* hinter dem Blatt von unten */
+  --pt-skelett: #eceef7; /* Platzhalter beim Laden */
+  --pt-toast: #141a44; /* Grund der Meldung, Weiss darauf 16.7 : 1 */
+  --pt-abdunkelung: rgba(20, 26, 68, 0.35); /* hinter dem Blatt von unten */
 
   /* Farben der Personen im Kalender (Rückmeldung Davide, 23.10.2026): nur Streifen und zarte
-     Fläche, nie Schrift; kein Grün und kein Rot, die gehören zu «erschienen» und «nicht erschienen».
-     Text auf der zarten Fläche ist immer --pt-text. */
+     Fläche, nie Schrift; kein Grün und kein Rot. Text auf der zarten Fläche ist immer --pt-text. */
   --pt-person-aprikose: #f2a057;
   --pt-person-mais: #e3c04b;
   --pt-person-rosa: #e48bb0;
@@ -80,26 +73,38 @@
   --pt-person-petrol-zart: #ddeff1;
   --pt-person-schiefer-zart: #ecedf2;
 
-  /* Schrift: Titel breit und schwer, Text normal breit (400 bis 700), Zahlen tabular */
-  --pt-schrift-titel-breite: 112%;
-  --pt-schrift-titel-laufweite: -0.015em;
+  /* Schrift: Titel 600 und leicht breit, Text normal breit (400 bis 600), Zahlen tabular */
+  --pt-schrift-titel: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pt-schrift-titel-gewicht: 600;
+  --pt-schrift-titel-breite: 106%;
+  --pt-schrift-titel-laufweite: -0.02em;
+  --pt-schrift-text: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Typo-Stufen (Grösse, Zeile; Handy darunter) */
-  --pt-typo-titel-1: 72px;
-  --pt-typo-titel-1-zeile: 72px;
+  /* Typo-Stufen (Grösse, Zeile; Handy darunter). Die Dachzeile heisst hier Kleintext. */
+  --pt-typo-titel-hero: clamp(52px, 7vw, 100px);
+  --pt-typo-titel-hero-zeile: 0.98;
+  --pt-typo-titel-hero-handy: 46px;
+  --pt-typo-titel-hero-handy-zeile: 48px;
+  --pt-typo-titel-hero-laufweite: -0.03em;
+  --pt-typo-titel-1: 68px;
+  --pt-typo-titel-1-zeile: 70px;
   --pt-typo-titel-1-handy: 44px;
   --pt-typo-titel-1-handy-zeile: 46px;
-  --pt-typo-titel-2: 44px;
+  --pt-typo-titel-2: 42px;
   --pt-typo-titel-2-zeile: 48px;
-  --pt-typo-titel-2-handy: 32px;
+  --pt-typo-titel-2-handy: 30px;
   --pt-typo-titel-2-handy-zeile: 36px;
-  --pt-typo-titel-3: 30px;
-  --pt-typo-titel-3-zeile: 36px;
+  --pt-typo-titel-app: 46px;
+  --pt-typo-titel-app-zeile: 50px;
+  --pt-typo-titel-app-handy: 30px;
+  --pt-typo-titel-app-handy-zeile: 34px;
+  --pt-typo-titel-3: 28px;
+  --pt-typo-titel-3-zeile: 34px;
   --pt-typo-titel-3-handy: 26px;
   --pt-typo-titel-3-handy-zeile: 32px;
-  --pt-typo-titel-4: 21px;
+  --pt-typo-titel-4: 20px;
   --pt-typo-titel-4-zeile: 28px;
-  --pt-typo-titel-4-handy: 19px;
+  --pt-typo-titel-4-handy: 20px;
   --pt-typo-titel-4-handy-zeile: 26px;
   --pt-typo-text-gross: 19px;
   --pt-typo-text-gross-zeile: 29px;
@@ -111,15 +116,15 @@
   --pt-typo-text-handy-zeile: 25px;
   --pt-typo-klein: 15px;
   --pt-typo-klein-zeile: 22px;
-  --pt-typo-kleintext: 13px; /* 700, Versalien */
-  --pt-typo-kleintext-zeile: 18px;
+  --pt-typo-kleintext: 12px;
+  --pt-typo-kleintext-zeile: 16px;
   --pt-typo-kleintext-handy: 12px;
   --pt-typo-kleintext-handy-zeile: 16px;
-  --pt-typo-kleintext-laufweite: 0.06em;
-  --pt-typo-zahl: 40px;
+  --pt-typo-kleintext-laufweite: 0.07em;
+  --pt-typo-zahl: 38px;
   --pt-typo-zahl-zeile: 44px;
-  --pt-typo-zahl-handy: 30px;
-  --pt-typo-zahl-handy-zeile: 32px;
+  --pt-typo-zahl-handy: 26px;
+  --pt-typo-zahl-handy-zeile: 30px;
 
   /* Abstände, Basis 4 px */
   --pt-abstand-1: 4px;
@@ -136,26 +141,36 @@
   --pt-abstand-26: 104px;
   --pt-abstand-30: 120px;
 
-  /* Rundungen, Kanten, Schatten */
-  --pt-rundung-mini: 4px; /* Abzeichen, Kästchen */
-  --pt-rundung-voll: 9999px; /* nur Punkte */
-  --pt-kante-breite: 2px;
-  --pt-fokus-breite: 3px; /* Fokus: Haupt auf hell, Aprikose auf Bühne */
-  --pt-fokus-abstand: 2px;
-  --pt-schatten-blatt: 0 12px 32px rgba(14, 18, 51, 0.18); /* nur Blatt, Dialog, Toast */
+  /* Rundungen: mini Abzeichen, klein Knöpfe und Felder, mittel Toast und Zusammenfassung, gross Karten */
+  --pt-rundung-mini: 6px;
+  --pt-rundung-klein: 8px;
+  --pt-rundung-mittel: 10px;
+  --pt-rundung-gross: 14px;
+  --pt-rundung-voll: 9999px;
+
+  /* Linien: 1 px gliedert, 1.5 px um Bedienelemente, 2 px Fokus und Fehler, 4 px Akzentbalken */
+  --pt-linie-breite: 1px;
+  --pt-rand-breite: 1.5px;
+  --pt-fokus-rand-breite: 2px;
+  --pt-balken-breite: 4px;
+  --pt-fokus-breite: 2px;
+  --pt-fokus-abstand: 3px;
+
+  /* Schatten nur für Blatt, Dialog und Toast */
+  --pt-schatten-blatt: 0 10px 28px rgba(20, 26, 68, 0.1);
+  --pt-schatten-blatt-seitlich: -10px 0 28px rgba(20, 26, 68, 0.1);
+  --pt-schatten-blatt-unten: 0 -8px 24px rgba(20, 26, 68, 0.12);
 
   /* Bewegung */
-  --pt-dauer-kurz: 140ms; /* Farbe, Rand, Knopfdruck */
-  --pt-dauer-blatt: 240ms; /* Blatt, Dialog */
+  --pt-dauer-kurz: 140ms;
+  --pt-dauer-blatt: 220ms;
   --pt-kurve: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --pt-druck-versatz: 1px; /* Knopf gedrückt: 1 px tiefer */
 }
 
-/* Ohne Bewegung: alle Dauern auf 0, auch die 1-px-Verschiebung beim Drücken. */
+/* Ohne Bewegung: alle Dauern auf 0. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --pt-dauer-kurz: 0ms;
     --pt-dauer-blatt: 0ms;
-    --pt-druck-versatz: 0px;
   }
 }
